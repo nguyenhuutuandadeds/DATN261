@@ -1,0 +1,13 @@
+{
+  "method": "lstm",
+  "session": "sang",
+  "num_nodes": 13,
+  "fl_rounds": 15,
+  "avg_MAE_local": 2.784,
+  "avg_RMSE_local": 3.248,
+  "avg_MAPE_local": 14.948,
+  "avg_MAE_fl": 1.592,
+  "avg_RMSE_fl": 2.106,
+  "avg_MAPE_fl": 8.062,
+  "improvement_MAE": 1.192
+}

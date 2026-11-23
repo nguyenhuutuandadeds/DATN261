@@ -1,0 +1,13 @@
+{
+  "method": "lstm",
+  "session": "trua",
+  "num_nodes": 13,
+  "fl_rounds": 15,
+  "avg_MAE_local": 3.557,
+  "avg_RMSE_local": 4.129,
+  "avg_MAPE_local": 21.587,
+  "avg_MAE_fl": 2.088,
+  "avg_RMSE_fl": 2.499,
+  "avg_MAPE_fl": 13.394,
+  "improvement_MAE": 1.469
+}

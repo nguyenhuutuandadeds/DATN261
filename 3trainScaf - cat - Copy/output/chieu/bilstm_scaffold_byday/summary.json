@@ -1,0 +1,13 @@
+{
+  "method": "bilstm",
+  "session": "chieu",
+  "num_nodes": 13,
+  "fl_rounds": 15,
+  "avg_MAE_local": 3.871,
+  "avg_RMSE_local": 4.546,
+  "avg_MAPE_local": 33.214,
+  "avg_MAE_fl": 1.34,
+  "avg_RMSE_fl": 1.695,
+  "avg_MAPE_fl": 11.545,
+  "improvement_MAE": 2.531
+}

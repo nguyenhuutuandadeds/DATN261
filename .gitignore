@@ -1,0 +1,54 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Model checkpoints and weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+
+# Experiment outputs
+runs/
+outputs/
+checkpoints/
+wandb/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dataset (review before uploading)
+datasets/
+data/raw/

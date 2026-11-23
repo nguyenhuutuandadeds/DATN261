@@ -1,0 +1,13 @@
+{
+  "method": "gru",
+  "session": "trua",
+  "num_nodes": 13,
+  "fl_rounds": 15,
+  "avg_MAE_local": 3.177,
+  "avg_RMSE_local": 3.737,
+  "avg_MAPE_local": 19.354,
+  "avg_MAE_fl": 1.99,
+  "avg_RMSE_fl": 2.376,
+  "avg_MAPE_fl": 12.718,
+  "improvement_MAE": 1.187
+}

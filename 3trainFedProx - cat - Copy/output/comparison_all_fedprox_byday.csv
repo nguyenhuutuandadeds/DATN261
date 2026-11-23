@@ -1,0 +1,19 @@
+khung_gio,phuong_phap,giai_doan,MAE_kmh,RMSE_kmh,MAPE_pct,so_node,fl_rounds
+Buổi sáng (6:30–7:30),GRU,Trước FL (Local),2.154,2.571,11.412,13,15
+Buổi sáng (6:30–7:30),GRU,Sau FL (Federated),1.51,1.995,7.667,13,15
+Buổi sáng (6:30–7:30),LSTM,Trước FL (Local),2.784,3.248,14.948,13,15
+Buổi sáng (6:30–7:30),LSTM,Sau FL (Federated),1.592,2.106,8.062,13,15
+Buổi sáng (6:30–7:30),BiLSTM,Trước FL (Local),2.64,3.071,14.22,13,15
+Buổi sáng (6:30–7:30),BiLSTM,Sau FL (Federated),1.513,1.993,7.658,13,15
+Buổi trưa (12:00–13:00),GRU,Trước FL (Local),3.177,3.737,19.354,13,15
+Buổi trưa (12:00–13:00),GRU,Sau FL (Federated),1.99,2.376,12.718,13,15
+Buổi trưa (12:00–13:00),LSTM,Trước FL (Local),3.557,4.129,21.587,13,15
+Buổi trưa (12:00–13:00),LSTM,Sau FL (Federated),2.088,2.499,13.394,13,15
+Buổi trưa (12:00–13:00),BiLSTM,Trước FL (Local),3.39,3.962,20.545,13,15
+Buổi trưa (12:00–13:00),BiLSTM,Sau FL (Federated),2.002,2.387,12.811,13,15
+Buổi chiều (17:00–18:00),GRU,Trước FL (Local),3.358,4.036,27.986,13,15
+Buổi chiều (17:00–18:00),GRU,Sau FL (Federated),1.861,2.468,15.258,13,15
+Buổi chiều (17:00–18:00),LSTM,Trước FL (Local),4.015,4.705,33.969,13,15
+Buổi chiều (17:00–18:00),LSTM,Sau FL (Federated),2.324,2.905,20.098,13,15
+Buổi chiều (17:00–18:00),BiLSTM,Trước FL (Local),3.871,4.546,33.214,13,15
+Buổi chiều (17:00–18:00),BiLSTM,Sau FL (Federated),2.207,2.757,19.119,13,15

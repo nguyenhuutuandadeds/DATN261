@@ -1,0 +1,13 @@
+{
+  "method": "lstm",
+  "session": "chieu",
+  "num_nodes": 13,
+  "fl_rounds": 15,
+  "avg_MAE_local": 4.015,
+  "avg_RMSE_local": 4.705,
+  "avg_MAPE_local": 33.969,
+  "avg_MAE_fl": 2.324,
+  "avg_RMSE_fl": 2.905,
+  "avg_MAPE_fl": 20.098,
+  "improvement_MAE": 1.691
+}

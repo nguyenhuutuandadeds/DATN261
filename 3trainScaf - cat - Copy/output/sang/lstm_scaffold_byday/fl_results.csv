@@ -1,0 +1,14 @@
+method,fl_algo,segment,MAE_local,RMSE_local,MAE_fl,RMSE_fl,MAPE_fl,delta_MAE
+lstm,scaffold,"Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",3.248,4.128,2.064,2.621,9.993,1.184
+lstm,scaffold,"Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",2.707,3.051,1.137,1.272,6.789,1.57
+lstm,scaffold,Cộng Hòa chân cầu vượt Hoàng Hoa Thám,2.706,3.351,4.854,5.449,14.209,-2.148
+lstm,scaffold,"Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",2.176,2.575,1.739,2.108,6.34,0.437
+lstm,scaffold,"Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",1.061,1.61,1.278,1.731,4.913,-0.217
+lstm,scaffold,"Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",4.953,5.34,1.645,2.304,7.98,3.308
+lstm,scaffold,"Lữ Gia vào ngã tư THT, LTK",4.09,4.489,1.231,1.599,6.441,2.859
+lstm,scaffold,Trong Vòng xoay Lăng Cha Cả,0.57,1.08,1.799,1.878,33.789,-1.229
+lstm,scaffold,"Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",1.041,1.511,0.606,0.78,2.582,0.435
+lstm,scaffold,"Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",3.757,3.992,1.957,2.871,5.941,1.8
+lstm,scaffold,"Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",3.899,4.153,1.43,1.979,5.916,2.469
+lstm,scaffold,"Tô Hiến Thành, chiều từ CMT8 đến LTK",3.617,4.108,1.718,2.1,9.345,1.899
+lstm,scaffold,"Tô Hiến Thành, chiều từ LTK đến CMT8",2.367,2.84,1.91,2.279,10.121,0.457

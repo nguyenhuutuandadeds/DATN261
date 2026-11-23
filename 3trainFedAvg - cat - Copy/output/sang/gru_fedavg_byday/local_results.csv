@@ -1,0 +1,14 @@
+method,segment,road,MAE_local,RMSE_local,MAPE_local,n_train,n_test
+gru,"Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",Ngã tư Bảy Hiền,3.065,3.882,16.13,760,190
+gru,"Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",Ngã tư Bảy Hiền,1.282,1.432,7.488,760,190
+gru,Cộng Hòa chân cầu vượt Hoàng Hoa Thám,Cộng Hòa,2.836,3.542,8.151,760,190
+gru,"Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",Vòng xoay Lăng Cha Cả,1.53,1.949,5.918,760,190
+gru,"Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",Ngã tư Bảy Hiền,1.312,1.716,5.08,760,190
+gru,"Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",Ngã tư Bảy Hiền,3.338,3.882,17.889,760,190
+gru,"Lữ Gia vào ngã tư THT, LTK",Tô Hiến Thành,3.107,3.413,18.483,760,190
+gru,Trong Vòng xoay Lăng Cha Cả,Vòng xoay Lăng Cha Cả,0.553,1.013,19.167,760,190
+gru,"Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",Ngã tư Bảy Hiền,0.576,0.717,2.502,760,190
+gru,"Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",Cộng Hòa,3.315,3.606,11.173,760,190
+gru,"Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",Vòng xoay Lăng Cha Cả,2.938,3.236,13.457,760,190
+gru,"Tô Hiến Thành, chiều từ CMT8 đến LTK",Tô Hiến Thành,2.303,2.829,13.067,760,190
+gru,"Tô Hiến Thành, chiều từ LTK đến CMT8",Tô Hiến Thành,1.846,2.202,9.855,760,190
