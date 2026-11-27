@@ -52,3 +52,6 @@ wandb/
 # Dataset (review before uploading)
 datasets/
 data/raw/
+
+
+.agents/
