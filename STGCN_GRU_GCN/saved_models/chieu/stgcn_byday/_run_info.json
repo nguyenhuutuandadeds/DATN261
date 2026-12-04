@@ -1,0 +1,557 @@
+{
+  "epochs": 60,
+  "test_metrics": [
+    {
+      "method": "stgcn",
+      "segment": "Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE": 1.948,
+      "RMSE": 2.514,
+      "MAPE": 16.743,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE": 0.687,
+      "RMSE": 1.272,
+      "MAPE": 4.237,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Cộng Hòa chân cầu vượt Hoàng Hoa Thám",
+      "road": "Cộng Hòa",
+      "MAE": 1.526,
+      "RMSE": 2.151,
+      "MAPE": 8.817,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",
+      "road": "Vòng xoay Lăng Cha Cả",
+      "MAE": 1.204,
+      "RMSE": 1.624,
+      "MAPE": 6.216,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE": 0.621,
+      "RMSE": 0.761,
+      "MAPE": 3.132,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE": 1.597,
+      "RMSE": 2.007,
+      "MAPE": 19.869,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Lữ Gia vào ngã tư THT, LTK",
+      "road": "Tô Hiến Thành",
+      "MAE": 0.519,
+      "RMSE": 0.716,
+      "MAPE": 3.621,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Trong Vòng xoay Lăng Cha Cả",
+      "road": "Vòng xoay Lăng Cha Cả",
+      "MAE": 0.8,
+      "RMSE": 1.248,
+      "MAPE": 25.986,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE": 0.819,
+      "RMSE": 1.188,
+      "MAPE": 3.768,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",
+      "road": "Cộng Hòa",
+      "MAE": 1.589,
+      "RMSE": 2.032,
+      "MAPE": 9.163,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",
+      "road": "Vòng xoay Lăng Cha Cả",
+      "MAE": 1.536,
+      "RMSE": 1.943,
+      "MAPE": 12.084,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Tô Hiến Thành, chiều từ CMT8 đến LTK",
+      "road": "Tô Hiến Thành",
+      "MAE": 1.05,
+      "RMSE": 1.324,
+      "MAPE": 7.996,
+      "n_train": 760,
+      "n_test": 189
+    },
+    {
+      "method": "stgcn",
+      "segment": "Tô Hiến Thành, chiều từ LTK đến CMT8",
+      "road": "Tô Hiến Thành",
+      "MAE": 0.992,
+      "RMSE": 1.241,
+      "MAPE": 6.47,
+      "n_train": 760,
+      "n_test": 189
+    }
+  ],
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_mse": 0.04366,
+      "avg_MAE": 1.618,
+      "avg_RMSE": 2.461,
+      "avg_MAPE": 12.171
+    },
+    {
+      "epoch": 2,
+      "train_mse": 0.017886,
+      "avg_MAE": 1.54,
+      "avg_RMSE": 2.089,
+      "avg_MAPE": 12.91
+    },
+    {
+      "epoch": 3,
+      "train_mse": 0.015583,
+      "avg_MAE": 1.424,
+      "avg_RMSE": 1.905,
+      "avg_MAPE": 11.52
+    },
+    {
+      "epoch": 4,
+      "train_mse": 0.014974,
+      "avg_MAE": 1.342,
+      "avg_RMSE": 1.866,
+      "avg_MAPE": 10.985
+    },
+    {
+      "epoch": 5,
+      "train_mse": 0.014502,
+      "avg_MAE": 1.294,
+      "avg_RMSE": 1.786,
+      "avg_MAPE": 10.555
+    },
+    {
+      "epoch": 6,
+      "train_mse": 0.014279,
+      "avg_MAE": 1.326,
+      "avg_RMSE": 1.776,
+      "avg_MAPE": 10.699
+    },
+    {
+      "epoch": 7,
+      "train_mse": 0.014198,
+      "avg_MAE": 1.257,
+      "avg_RMSE": 1.759,
+      "avg_MAPE": 10.135
+    },
+    {
+      "epoch": 8,
+      "train_mse": 0.014038,
+      "avg_MAE": 1.251,
+      "avg_RMSE": 1.696,
+      "avg_MAPE": 10.174
+    },
+    {
+      "epoch": 9,
+      "train_mse": 0.013803,
+      "avg_MAE": 1.208,
+      "avg_RMSE": 1.649,
+      "avg_MAPE": 9.861
+    },
+    {
+      "epoch": 10,
+      "train_mse": 0.01393,
+      "avg_MAE": 1.273,
+      "avg_RMSE": 1.692,
+      "avg_MAPE": 10.519
+    },
+    {
+      "epoch": 11,
+      "train_mse": 0.01425,
+      "avg_MAE": 1.18,
+      "avg_RMSE": 1.623,
+      "avg_MAPE": 9.589
+    },
+    {
+      "epoch": 12,
+      "train_mse": 0.013705,
+      "avg_MAE": 1.333,
+      "avg_RMSE": 1.738,
+      "avg_MAPE": 11.081
+    },
+    {
+      "epoch": 13,
+      "train_mse": 0.013645,
+      "avg_MAE": 1.179,
+      "avg_RMSE": 1.616,
+      "avg_MAPE": 9.744
+    },
+    {
+      "epoch": 14,
+      "train_mse": 0.013586,
+      "avg_MAE": 1.159,
+      "avg_RMSE": 1.587,
+      "avg_MAPE": 9.486
+    },
+    {
+      "epoch": 15,
+      "train_mse": 0.013526,
+      "avg_MAE": 1.234,
+      "avg_RMSE": 1.636,
+      "avg_MAPE": 10.348
+    },
+    {
+      "epoch": 16,
+      "train_mse": 0.013516,
+      "avg_MAE": 1.214,
+      "avg_RMSE": 1.64,
+      "avg_MAPE": 10.224
+    },
+    {
+      "epoch": 17,
+      "train_mse": 0.013662,
+      "avg_MAE": 1.17,
+      "avg_RMSE": 1.601,
+      "avg_MAPE": 9.787
+    },
+    {
+      "epoch": 18,
+      "train_mse": 0.013718,
+      "avg_MAE": 1.197,
+      "avg_RMSE": 1.624,
+      "avg_MAPE": 10.085
+    },
+    {
+      "epoch": 19,
+      "train_mse": 0.013647,
+      "avg_MAE": 1.157,
+      "avg_RMSE": 1.597,
+      "avg_MAPE": 9.466
+    },
+    {
+      "epoch": 20,
+      "train_mse": 0.013702,
+      "avg_MAE": 1.145,
+      "avg_RMSE": 1.57,
+      "avg_MAPE": 9.523
+    },
+    {
+      "epoch": 21,
+      "train_mse": 0.013548,
+      "avg_MAE": 1.191,
+      "avg_RMSE": 1.609,
+      "avg_MAPE": 10.086
+    },
+    {
+      "epoch": 22,
+      "train_mse": 0.01348,
+      "avg_MAE": 1.166,
+      "avg_RMSE": 1.57,
+      "avg_MAPE": 9.82
+    },
+    {
+      "epoch": 23,
+      "train_mse": 0.013454,
+      "avg_MAE": 1.353,
+      "avg_RMSE": 1.741,
+      "avg_MAPE": 11.484
+    },
+    {
+      "epoch": 24,
+      "train_mse": 0.013709,
+      "avg_MAE": 1.153,
+      "avg_RMSE": 1.565,
+      "avg_MAPE": 9.742
+    },
+    {
+      "epoch": 25,
+      "train_mse": 0.013475,
+      "avg_MAE": 1.149,
+      "avg_RMSE": 1.559,
+      "avg_MAPE": 9.707
+    },
+    {
+      "epoch": 26,
+      "train_mse": 0.013484,
+      "avg_MAE": 1.144,
+      "avg_RMSE": 1.537,
+      "avg_MAPE": 9.653
+    },
+    {
+      "epoch": 27,
+      "train_mse": 0.013484,
+      "avg_MAE": 1.137,
+      "avg_RMSE": 1.562,
+      "avg_MAPE": 9.457
+    },
+    {
+      "epoch": 28,
+      "train_mse": 0.013678,
+      "avg_MAE": 1.206,
+      "avg_RMSE": 1.595,
+      "avg_MAPE": 10.279
+    },
+    {
+      "epoch": 29,
+      "train_mse": 0.013405,
+      "avg_MAE": 1.158,
+      "avg_RMSE": 1.576,
+      "avg_MAPE": 9.841
+    },
+    {
+      "epoch": 30,
+      "train_mse": 0.013486,
+      "avg_MAE": 1.146,
+      "avg_RMSE": 1.553,
+      "avg_MAPE": 9.75
+    },
+    {
+      "epoch": 31,
+      "train_mse": 0.013459,
+      "avg_MAE": 1.168,
+      "avg_RMSE": 1.567,
+      "avg_MAPE": 9.974
+    },
+    {
+      "epoch": 32,
+      "train_mse": 0.013557,
+      "avg_MAE": 1.183,
+      "avg_RMSE": 1.589,
+      "avg_MAPE": 10.117
+    },
+    {
+      "epoch": 33,
+      "train_mse": 0.013544,
+      "avg_MAE": 1.137,
+      "avg_RMSE": 1.55,
+      "avg_MAPE": 9.617
+    },
+    {
+      "epoch": 34,
+      "train_mse": 0.013538,
+      "avg_MAE": 1.162,
+      "avg_RMSE": 1.558,
+      "avg_MAPE": 9.914
+    },
+    {
+      "epoch": 35,
+      "train_mse": 0.013498,
+      "avg_MAE": 1.156,
+      "avg_RMSE": 1.553,
+      "avg_MAPE": 9.884
+    },
+    {
+      "epoch": 36,
+      "train_mse": 0.013369,
+      "avg_MAE": 1.255,
+      "avg_RMSE": 1.646,
+      "avg_MAPE": 10.822
+    },
+    {
+      "epoch": 37,
+      "train_mse": 0.013428,
+      "avg_MAE": 1.319,
+      "avg_RMSE": 1.701,
+      "avg_MAPE": 11.323
+    },
+    {
+      "epoch": 38,
+      "train_mse": 0.013639,
+      "avg_MAE": 1.243,
+      "avg_RMSE": 1.632,
+      "avg_MAPE": 10.721
+    },
+    {
+      "epoch": 39,
+      "train_mse": 0.013442,
+      "avg_MAE": 1.126,
+      "avg_RMSE": 1.54,
+      "avg_MAPE": 9.417
+    },
+    {
+      "epoch": 40,
+      "train_mse": 0.013518,
+      "avg_MAE": 1.307,
+      "avg_RMSE": 1.691,
+      "avg_MAPE": 11.26
+    },
+    {
+      "epoch": 41,
+      "train_mse": 0.013598,
+      "avg_MAE": 1.123,
+      "avg_RMSE": 1.524,
+      "avg_MAPE": 9.573
+    },
+    {
+      "epoch": 42,
+      "train_mse": 0.013337,
+      "avg_MAE": 1.16,
+      "avg_RMSE": 1.555,
+      "avg_MAPE": 9.964
+    },
+    {
+      "epoch": 43,
+      "train_mse": 0.013334,
+      "avg_MAE": 1.176,
+      "avg_RMSE": 1.567,
+      "avg_MAPE": 10.116
+    },
+    {
+      "epoch": 44,
+      "train_mse": 0.013312,
+      "avg_MAE": 1.185,
+      "avg_RMSE": 1.574,
+      "avg_MAPE": 10.207
+    },
+    {
+      "epoch": 45,
+      "train_mse": 0.013383,
+      "avg_MAE": 1.135,
+      "avg_RMSE": 1.538,
+      "avg_MAPE": 9.718
+    },
+    {
+      "epoch": 46,
+      "train_mse": 0.013407,
+      "avg_MAE": 1.173,
+      "avg_RMSE": 1.565,
+      "avg_MAPE": 10.097
+    },
+    {
+      "epoch": 47,
+      "train_mse": 0.013399,
+      "avg_MAE": 1.212,
+      "avg_RMSE": 1.603,
+      "avg_MAPE": 10.466
+    },
+    {
+      "epoch": 48,
+      "train_mse": 0.013329,
+      "avg_MAE": 1.14,
+      "avg_RMSE": 1.536,
+      "avg_MAPE": 9.784
+    },
+    {
+      "epoch": 49,
+      "train_mse": 0.013311,
+      "avg_MAE": 1.132,
+      "avg_RMSE": 1.531,
+      "avg_MAPE": 9.705
+    },
+    {
+      "epoch": 50,
+      "train_mse": 0.01335,
+      "avg_MAE": 1.174,
+      "avg_RMSE": 1.567,
+      "avg_MAPE": 10.114
+    },
+    {
+      "epoch": 51,
+      "train_mse": 0.013429,
+      "avg_MAE": 1.199,
+      "avg_RMSE": 1.588,
+      "avg_MAPE": 10.349
+    },
+    {
+      "epoch": 52,
+      "train_mse": 0.013312,
+      "avg_MAE": 1.141,
+      "avg_RMSE": 1.54,
+      "avg_MAPE": 9.795
+    },
+    {
+      "epoch": 53,
+      "train_mse": 0.013366,
+      "avg_MAE": 1.119,
+      "avg_RMSE": 1.524,
+      "avg_MAPE": 9.519
+    },
+    {
+      "epoch": 54,
+      "train_mse": 0.013316,
+      "avg_MAE": 1.178,
+      "avg_RMSE": 1.568,
+      "avg_MAPE": 10.164
+    },
+    {
+      "epoch": 55,
+      "train_mse": 0.013298,
+      "avg_MAE": 1.16,
+      "avg_RMSE": 1.553,
+      "avg_MAPE": 9.994
+    },
+    {
+      "epoch": 56,
+      "train_mse": 0.013414,
+      "avg_MAE": 1.205,
+      "avg_RMSE": 1.592,
+      "avg_MAPE": 10.413
+    },
+    {
+      "epoch": 57,
+      "train_mse": 0.013336,
+      "avg_MAE": 1.155,
+      "avg_RMSE": 1.547,
+      "avg_MAPE": 9.946
+    },
+    {
+      "epoch": 58,
+      "train_mse": 0.013307,
+      "avg_MAE": 1.182,
+      "avg_RMSE": 1.575,
+      "avg_MAPE": 10.208
+    },
+    {
+      "epoch": 59,
+      "train_mse": 0.013333,
+      "avg_MAE": 1.201,
+      "avg_RMSE": 1.589,
+      "avg_MAPE": 10.385
+    },
+    {
+      "epoch": 60,
+      "train_mse": 0.013307,
+      "avg_MAE": 1.145,
+      "avg_RMSE": 1.54,
+      "avg_MAPE": 9.854
+    }
+  ]
+}

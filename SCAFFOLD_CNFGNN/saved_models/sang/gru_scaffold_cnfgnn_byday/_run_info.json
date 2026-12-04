@@ -1,0 +1,432 @@
+{
+  "fl_rounds": 25,
+  "local_metrics": [
+    {
+      "method": "gru",
+      "segment": "Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE_local": 2.09,
+      "RMSE_local": 3.364,
+      "MAPE_local": 9.916,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE_local": 0.56,
+      "RMSE_local": 0.66,
+      "MAPE_local": 3.17,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Cộng Hòa chân cầu vượt Hoàng Hoa Thám",
+      "road": "Cộng Hòa",
+      "MAE_local": 2.9,
+      "RMSE_local": 3.528,
+      "MAPE_local": 8.335,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",
+      "road": "Vòng xoay Lăng Cha Cả",
+      "MAE_local": 1.266,
+      "RMSE_local": 1.64,
+      "MAPE_local": 4.627,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE_local": 1.055,
+      "RMSE_local": 1.502,
+      "MAPE_local": 4.086,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE_local": 2.532,
+      "RMSE_local": 3.268,
+      "MAPE_local": 13.062,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Lữ Gia vào ngã tư THT, LTK",
+      "road": "Tô Hiến Thành",
+      "MAE_local": 3.338,
+      "RMSE_local": 3.665,
+      "MAPE_local": 19.928,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Trong Vòng xoay Lăng Cha Cả",
+      "road": "Vòng xoay Lăng Cha Cả",
+      "MAE_local": 1.049,
+      "RMSE_local": 1.15,
+      "MAPE_local": 24.913,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",
+      "road": "Ngã tư Bảy Hiền",
+      "MAE_local": 0.515,
+      "RMSE_local": 0.678,
+      "MAPE_local": 2.245,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",
+      "road": "Cộng Hòa",
+      "MAE_local": 2.377,
+      "RMSE_local": 2.991,
+      "MAPE_local": 7.66,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",
+      "road": "Vòng xoay Lăng Cha Cả",
+      "MAE_local": 1.719,
+      "RMSE_local": 2.157,
+      "MAPE_local": 7.655,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Tô Hiến Thành, chiều từ CMT8 đến LTK",
+      "road": "Tô Hiến Thành",
+      "MAE_local": 2.228,
+      "RMSE_local": 2.757,
+      "MAPE_local": 12.402,
+      "n_train": 760,
+      "n_test": 190
+    },
+    {
+      "method": "gru",
+      "segment": "Tô Hiến Thành, chiều từ LTK đến CMT8",
+      "road": "Tô Hiến Thành",
+      "MAE_local": 1.667,
+      "RMSE_local": 2.154,
+      "MAPE_local": 9.06,
+      "n_train": 760,
+      "n_test": 190
+    }
+  ],
+  "fl_metrics": [
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",
+      "MAE_local": 2.09,
+      "RMSE_local": 3.364,
+      "MAE_fl": 1.507,
+      "RMSE_fl": 1.958,
+      "MAPE_fl": 7.713,
+      "delta_MAE": 0.583
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",
+      "MAE_local": 0.56,
+      "RMSE_local": 0.66,
+      "MAE_fl": 0.813,
+      "RMSE_fl": 1.021,
+      "MAPE_fl": 4.486,
+      "delta_MAE": -0.253
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Cộng Hòa chân cầu vượt Hoàng Hoa Thám",
+      "MAE_local": 2.9,
+      "RMSE_local": 3.528,
+      "MAE_fl": 2.242,
+      "RMSE_fl": 2.733,
+      "MAPE_fl": 6.613,
+      "delta_MAE": 0.658
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",
+      "MAE_local": 1.266,
+      "RMSE_local": 1.64,
+      "MAE_fl": 1.133,
+      "RMSE_fl": 1.395,
+      "MAPE_fl": 4.3,
+      "delta_MAE": 0.133
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",
+      "MAE_local": 1.055,
+      "RMSE_local": 1.502,
+      "MAE_fl": 1.039,
+      "RMSE_fl": 1.461,
+      "MAPE_fl": 3.946,
+      "delta_MAE": 0.016
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",
+      "MAE_local": 2.532,
+      "RMSE_local": 3.268,
+      "MAE_fl": 1.617,
+      "RMSE_fl": 2.111,
+      "MAPE_fl": 8.315,
+      "delta_MAE": 0.915
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Lữ Gia vào ngã tư THT, LTK",
+      "MAE_local": 3.338,
+      "RMSE_local": 3.665,
+      "MAE_fl": 0.838,
+      "RMSE_fl": 1.083,
+      "MAPE_fl": 4.56,
+      "delta_MAE": 2.5
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Trong Vòng xoay Lăng Cha Cả",
+      "MAE_local": 1.049,
+      "RMSE_local": 1.15,
+      "MAE_fl": 0.855,
+      "RMSE_fl": 1.08,
+      "MAPE_fl": 19.808,
+      "delta_MAE": 0.194
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",
+      "MAE_local": 0.515,
+      "RMSE_local": 0.678,
+      "MAE_fl": 0.592,
+      "RMSE_fl": 0.763,
+      "MAPE_fl": 2.504,
+      "delta_MAE": -0.077
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",
+      "MAE_local": 2.377,
+      "RMSE_local": 2.991,
+      "MAE_fl": 1.907,
+      "RMSE_fl": 2.556,
+      "MAPE_fl": 6.204,
+      "delta_MAE": 0.47
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",
+      "MAE_local": 1.719,
+      "RMSE_local": 2.157,
+      "MAE_fl": 1.354,
+      "RMSE_fl": 1.78,
+      "MAPE_fl": 5.974,
+      "delta_MAE": 0.365
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Tô Hiến Thành, chiều từ CMT8 đến LTK",
+      "MAE_local": 2.228,
+      "RMSE_local": 2.757,
+      "MAE_fl": 1.476,
+      "RMSE_fl": 1.814,
+      "MAPE_fl": 8.162,
+      "delta_MAE": 0.752
+    },
+    {
+      "method": "gru",
+      "fl_algo": "scaffold_cnfgnn",
+      "segment": "Tô Hiến Thành, chiều từ LTK đến CMT8",
+      "MAE_local": 1.667,
+      "RMSE_local": 2.154,
+      "MAE_fl": 1.727,
+      "RMSE_fl": 2.114,
+      "MAPE_fl": 8.969,
+      "delta_MAE": -0.06
+    }
+  ],
+  "round_log": [
+    {
+      "round": 1,
+      "avg_MAE": 4.342,
+      "avg_RMSE": 4.82,
+      "avg_MAPE": 23.218
+    },
+    {
+      "round": 2,
+      "avg_MAE": 4.204,
+      "avg_RMSE": 4.684,
+      "avg_MAPE": 22.714
+    },
+    {
+      "round": 3,
+      "avg_MAE": 3.457,
+      "avg_RMSE": 3.979,
+      "avg_MAPE": 18.599
+    },
+    {
+      "round": 4,
+      "avg_MAE": 3.124,
+      "avg_RMSE": 3.553,
+      "avg_MAPE": 16.896
+    },
+    {
+      "round": 5,
+      "avg_MAE": 1.768,
+      "avg_RMSE": 2.153,
+      "avg_MAPE": 9.517
+    },
+    {
+      "round": 6,
+      "avg_MAE": 1.27,
+      "avg_RMSE": 1.633,
+      "avg_MAPE": 6.776
+    },
+    {
+      "round": 7,
+      "avg_MAE": 1.312,
+      "avg_RMSE": 1.682,
+      "avg_MAPE": 7.006
+    },
+    {
+      "round": 8,
+      "avg_MAE": 1.572,
+      "avg_RMSE": 1.968,
+      "avg_MAPE": 8.121
+    },
+    {
+      "round": 9,
+      "avg_MAE": 1.67,
+      "avg_RMSE": 2.009,
+      "avg_MAPE": 9.085
+    },
+    {
+      "round": 10,
+      "avg_MAE": 1.346,
+      "avg_RMSE": 1.713,
+      "avg_MAPE": 7.212
+    },
+    {
+      "round": 11,
+      "avg_MAE": 1.349,
+      "avg_RMSE": 1.716,
+      "avg_MAPE": 7.212
+    },
+    {
+      "round": 12,
+      "avg_MAE": 1.547,
+      "avg_RMSE": 1.897,
+      "avg_MAPE": 8.31
+    },
+    {
+      "round": 13,
+      "avg_MAE": 1.291,
+      "avg_RMSE": 1.664,
+      "avg_MAPE": 6.864
+    },
+    {
+      "round": 14,
+      "avg_MAE": 1.334,
+      "avg_RMSE": 1.719,
+      "avg_MAPE": 7.089
+    },
+    {
+      "round": 15,
+      "avg_MAE": 1.481,
+      "avg_RMSE": 1.839,
+      "avg_MAPE": 7.991
+    },
+    {
+      "round": 16,
+      "avg_MAE": 1.353,
+      "avg_RMSE": 1.718,
+      "avg_MAPE": 7.272
+    },
+    {
+      "round": 17,
+      "avg_MAE": 1.299,
+      "avg_RMSE": 1.675,
+      "avg_MAPE": 6.897
+    },
+    {
+      "round": 18,
+      "avg_MAE": 1.328,
+      "avg_RMSE": 1.712,
+      "avg_MAPE": 7.053
+    },
+    {
+      "round": 19,
+      "avg_MAE": 1.373,
+      "avg_RMSE": 1.736,
+      "avg_MAPE": 7.379
+    },
+    {
+      "round": 20,
+      "avg_MAE": 1.344,
+      "avg_RMSE": 1.708,
+      "avg_MAPE": 7.219
+    },
+    {
+      "round": 21,
+      "avg_MAE": 1.303,
+      "avg_RMSE": 1.672,
+      "avg_MAPE": 6.953
+    },
+    {
+      "round": 22,
+      "avg_MAE": 1.323,
+      "avg_RMSE": 1.702,
+      "avg_MAPE": 7.036
+    },
+    {
+      "round": 23,
+      "avg_MAE": 1.338,
+      "avg_RMSE": 1.705,
+      "avg_MAPE": 7.172
+    },
+    {
+      "round": 24,
+      "avg_MAE": 1.321,
+      "avg_RMSE": 1.687,
+      "avg_MAPE": 7.086
+    },
+    {
+      "round": 25,
+      "avg_MAE": 1.315,
+      "avg_RMSE": 1.682,
+      "avg_MAPE": 7.043
+    }
+  ]
+}

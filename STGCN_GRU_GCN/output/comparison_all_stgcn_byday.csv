@@ -1,0 +1,4 @@
+khung_gio,phuong_phap,giai_doan,MAE_kmh,RMSE_kmh,MAPE_pct,so_node,epochs
+Buổi sáng (6:30–7:30),STGCN (GCN+GRU),Centralized (STGCN),1.258,1.612,6.863,13,60
+Buổi trưa (12:00–13:00),STGCN (GCN+GRU),Centralized (STGCN),1.164,1.506,7.384,13,60
+Buổi chiều (17:00–18:00),STGCN (GCN+GRU),Centralized (STGCN),1.145,1.54,9.854,13,60

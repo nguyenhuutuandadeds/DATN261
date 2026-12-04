@@ -1,0 +1,9 @@
+{
+  "method": "stgcn",
+  "session": "trua",
+  "num_nodes": 13,
+  "epochs": 60,
+  "avg_MAE": 1.164,
+  "avg_RMSE": 1.506,
+  "avg_MAPE": 7.384
+}

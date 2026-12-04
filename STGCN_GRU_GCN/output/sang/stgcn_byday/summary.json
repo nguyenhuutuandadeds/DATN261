@@ -1,0 +1,9 @@
+{
+  "method": "stgcn",
+  "session": "sang",
+  "num_nodes": 13,
+  "epochs": 60,
+  "avg_MAE": 1.258,
+  "avg_RMSE": 1.612,
+  "avg_MAPE": 6.863
+}

@@ -1,0 +1,9 @@
+{
+  "method": "stgcn",
+  "session": "chieu",
+  "num_nodes": 13,
+  "epochs": 60,
+  "avg_MAE": 1.145,
+  "avg_RMSE": 1.54,
+  "avg_MAPE": 9.854
+}
