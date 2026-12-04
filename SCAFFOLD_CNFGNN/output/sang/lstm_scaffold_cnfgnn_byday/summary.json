@@ -6,8 +6,8 @@
   "avg_MAE_local": 2.279,
   "avg_RMSE_local": 2.734,
   "avg_MAPE_local": 12.252,
-  "avg_MAE_fl": 1.313,
-  "avg_RMSE_fl": 1.668,
-  "avg_MAPE_fl": 7.073,
-  "improvement_MAE": 0.966
+  "avg_MAE_fl": 1.301,
+  "avg_RMSE_fl": 1.66,
+  "avg_MAPE_fl": 6.989,
+  "improvement_MAE": 0.978
 }

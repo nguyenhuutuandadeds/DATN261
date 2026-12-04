@@ -5,7 +5,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from config import OUTPUT_DIR, SESSION_LABEL, comparison_csv, out_dir
+from config import OUTPUT_DIR, SESSION_LABEL, _algo_tag, comparison_csv, out_dir
 from data_loader import (
     extract_records,
     load_all_sessions,
@@ -14,6 +14,7 @@ from data_loader import (
     write_csv,
 )
 from models import METHOD_NAMES
+from plot_loss import plot_round_loss, plot_summary_grid
 from train_evaluate import run_one_method
 
 METHODS = ["gru", "lstm"]
@@ -56,6 +57,12 @@ def run_session_all_methods(
         write_csv(res["local_metrics"], os.path.join(method_out, "local_results.csv"))
         write_csv(res["fl_metrics"], os.path.join(method_out, "fl_results.csv"))
         write_csv(res["round_log"], os.path.join(method_out, "fl_rounds.csv"))
+        plot_round_loss(
+            res["round_log"],
+            os.path.join(method_out, "loss_fl_rounds.png"),
+            session_key=session_key,
+            method=method,
+        )
 
         summary_data = {
             k: v for k, v in res.items()
@@ -188,6 +195,16 @@ def run_all(verbose: bool = True, force_retrain: bool = False) -> Dict:
 
     comparison_rows = build_comparison_table(all_results)
     write_csv(comparison_rows, comparison_csv())
+    if len(all_results) > 1:
+        logs_by_key = {
+            (r["session"], r["method"]): r.get("round_log", [])
+            for r in all_results
+            if r.get("round_log")
+        }
+        plot_summary_grid(
+            logs_by_key,
+            os.path.join(OUTPUT_DIR, f"loss_fl_rounds_all{_algo_tag()}.png"),
+        )
     print_comparison_table(all_results)
 
     elapsed = time.time() - t0

@@ -23,6 +23,7 @@ from data_loader import (
     write_csv,
 )
 from models import HAS_TORCH
+from plot_loss import plot_round_loss, plot_summary_grid
 from train_evaluate import run_one_method
 
 np.random.seed(RANDOM_SEED)
@@ -157,6 +158,12 @@ def main():
                 write_csv(res["local_metrics"], os.path.join(m_out, "local_results.csv"))
                 write_csv(res["fl_metrics"], os.path.join(m_out, "fl_results.csv"))
                 write_csv(res["round_log"], os.path.join(m_out, "fl_rounds.csv"))
+                plot_round_loss(
+                    res["round_log"],
+                    os.path.join(m_out, "loss_fl_rounds.png"),
+                    session_key=session_key,
+                    method=method,
+                )
                 summary_data = {
                     k: v for k, v in res.items()
                     if k not in ("local_metrics", "fl_metrics", "round_log")
@@ -168,6 +175,16 @@ def main():
     if all_results:
         comp = build_comparison_table(all_results)
         write_csv(comp, comparison_csv())
+        if len(all_results) > 1:
+            logs_by_key = {
+                (r["session"], r["method"]): r.get("round_log", [])
+                for r in all_results
+                if r.get("round_log")
+            }
+            plot_summary_grid(
+                logs_by_key,
+                os.path.join(OUTPUT_DIR, f"loss_fl_rounds_all{_algo_tag()}.png"),
+            )
         print_comparison_table(all_results)
 
     print(f"  Tổng thời gian: {time.time() - t0:.1f}s")

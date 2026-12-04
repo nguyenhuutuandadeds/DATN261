@@ -267,12 +267,12 @@ class ScaffoldCNFGNNServer:
             c.set_weights(deepcopy(global_w))
 
     @torch.no_grad()
-    def evaluate_all_clients(self) -> List[Tuple[str, float, float, float]]:
+    def evaluate_all_clients_with_loss(self) -> Tuple[List[Tuple[str, float, float, float]], float]:
         """
         Đánh giá end-to-end trên tập test:
           1. Từng client encode x_test -> h_c_i
           2. Server GN tổng hợp không gian -> h_g_all
-          3. Từng client decode 1 bước -> tính MAE, RMSE, MAPE (km/h)
+          3. Từng client decode 1 bước -> tính MAE, RMSE, MAPE (km/h) và MSE loss (chuẩn hóa)
         """
         self.server_gn.eval()
         h_c_list = []
@@ -283,13 +283,20 @@ class ScaffoldCNFGNNServer:
         h_g_all = self.server_gn(h_c_all)       # (S_te, N, H)
 
         results: List[Tuple[str, float, float, float]] = []
+        mse_losses: List[float] = []
         for idx, c in enumerate(self.clients):
             y_hat = c.model.decode(
                 c.last_x_test, h_c_all[:, idx, :], h_g_all[:, idx, :], dec_len=1
             )
             pred_n = y_hat[:, 0, 0].cpu().numpy()
+            mse_losses.append(float(np.mean((pred_n - c.y_test_np) ** 2)))
             mae, rmse, mape, _, _ = compute_metrics(pred_n, c.y_test_np, c.mn, c.mx)
             results.append((c.node_id, mae, rmse, mape))
+        avg_val_loss = float(np.mean(mse_losses)) if mse_losses else 0.0
+        return results, avg_val_loss
+
+    def evaluate_all_clients(self) -> List[Tuple[str, float, float, float]]:
+        results, _ = self.evaluate_all_clients_with_loss()
         return results
 
     def run(
@@ -322,13 +329,16 @@ class ScaffoldCNFGNNServer:
             for c in self.clients:
                 c.c_i_next = c.compute_full_gradient(self.criterion)
 
+            client_losses: List[float] = []
             for c in self.clients:
-                c.local_scaffold_update(
+                c_loss = c.local_scaffold_update(
                     server_c=self.server_c,
                     criterion=self.criterion,
                     local_epochs=local_epochs,
                     lr=cur_client_lr,
                 )
+                client_losses.append(c_loss)
+            train_loss = round(float(np.mean(client_losses)), 6)
 
             global_w = self.aggregate()
             self.broadcast(global_w)
@@ -348,13 +358,17 @@ class ScaffoldCNFGNNServer:
 
             # (3) Split Learning cho ServerGraphNetwork
             self.server_gn.train()
+            server_loss = 0.0
             for _ in range(server_rounds):
                 self.gn_optimizer.zero_grad()
                 h_g_all = self.server_gn(h_c_all)
                 grads_list = []
+                step_losses = []
                 for idx, c in enumerate(self.clients):
-                    grad_i, _ = c.client_backward(h_g_all[:, idx, :], self.criterion)
+                    grad_i, loss_i = c.client_backward(h_g_all[:, idx, :], self.criterion)
                     grads_list.append(grad_i)
+                    step_losses.append(loss_i)
+                server_loss = float(np.mean(step_losses))
                 grad_h_g_all = torch.stack(grads_list, dim=1) / float(len(self.clients))
                 h_g_all.backward(grad_h_g_all)
                 if GRAD_CLIP > 0:
@@ -369,21 +383,27 @@ class ScaffoldCNFGNNServer:
                 c.set_graph_embedding(updated_h_g[:, idx, :])
 
             # Đánh giá cuối vòng
-            evals = self.evaluate_all_clients()
+            evals, val_loss = self.evaluate_all_clients_with_loss()
+            val_loss = round(val_loss, 6)
+            server_loss = round(server_loss, 6)
             avg_mae = round(float(np.mean([e[1] for e in evals])), 3)
             avg_rmse = round(float(np.mean([e[2] for e in evals])), 3)
             avg_mape = round(float(np.mean([e[3] for e in evals])), 3)
 
             self.round_log.append({
-                "round":    r,
-                "avg_MAE":  avg_mae,
-                "avg_RMSE": avg_rmse,
-                "avg_MAPE": avg_mape,
+                "round":       r,
+                "train_loss":  train_loss,
+                "val_loss":    val_loss,
+                "server_loss": server_loss,
+                "avg_MAE":     avg_mae,
+                "avg_RMSE":    avg_rmse,
+                "avg_MAPE":    avg_mape,
             })
 
             if verbose and (r == 1 or r % 5 == 0 or r == fl_rounds):
                 print(
                     f"        FL Round {r:2d}/{fl_rounds}: "
+                    f"train_loss={train_loss:.5f}  val_loss={val_loss:.5f}  "
                     f"MAE={avg_mae:.3f} km/h  "
                     f"RMSE={avg_rmse:.3f}  "
                     f"MAPE={avg_mape:.2f}%"
