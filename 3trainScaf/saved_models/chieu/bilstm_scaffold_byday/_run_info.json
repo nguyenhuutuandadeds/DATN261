@@ -249,10 +249,10 @@
       "segment": "Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",
       "MAE_local": 4.58,
       "RMSE_local": 5.526,
-      "MAE_fl": 1.758,
+      "MAE_fl": 1.759,
       "RMSE_fl": 2.27,
       "MAPE_fl": 13.456,
-      "delta_MAE": 2.822
+      "delta_MAE": 2.821
     },
     {
       "method": "bilstm",
