@@ -183,7 +183,7 @@ def main():
             }
             plot_summary_grid(
                 logs_by_key,
-                os.path.join(OUTPUT_DIR, f"loss_fl_rounds_all{_algo_tag()}.png"),
+                os.path.join(OUTPUT_DIR, f"loss_fl_rounds_all{_cfg._algo_tag()}.png"),
             )
         print_comparison_table(all_results)
 
