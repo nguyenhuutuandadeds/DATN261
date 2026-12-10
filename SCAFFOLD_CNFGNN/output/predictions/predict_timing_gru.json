@@ -1,0 +1,64 @@
+{
+  "algo": "scaffold_cnfgnn",
+  "method": "gru",
+  "horizons": [
+    5,
+    15,
+    30,
+    60
+  ],
+  "device": "cuda",
+  "avg_predict_time_s": 0.148845,
+  "total_predict_time_s": 0.446535,
+  "total_wall_time_s": 2.5661,
+  "sessions": [
+    {
+      "session": "sang",
+      "method": "gru",
+      "horizons": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "num_nodes": 13,
+      "from_cache": true,
+      "device": "cuda",
+      "predict_time_s": 0.170386,
+      "predict_time_ms": 170.386,
+      "session_total_time_s": 1.025
+    },
+    {
+      "session": "trua",
+      "method": "gru",
+      "horizons": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "num_nodes": 13,
+      "from_cache": true,
+      "device": "cuda",
+      "predict_time_s": 0.136571,
+      "predict_time_ms": 136.571,
+      "session_total_time_s": 0.7132
+    },
+    {
+      "session": "chieu",
+      "method": "gru",
+      "horizons": [
+        5,
+        15,
+        30,
+        60
+      ],
+      "num_nodes": 13,
+      "from_cache": true,
+      "device": "cuda",
+      "predict_time_s": 0.139578,
+      "predict_time_ms": 139.578,
+      "session_total_time_s": 0.7671
+    }
+  ]
+}

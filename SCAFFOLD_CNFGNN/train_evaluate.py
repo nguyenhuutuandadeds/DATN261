@@ -14,6 +14,7 @@ Cơ chế lưu/nạp model trong saved_models/<session>/<method>_scaffold_cnfgnn
 import hashlib
 import json
 import os
+import time
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -43,6 +44,12 @@ torch.manual_seed(RANDOM_SEED)
 
 def _seg_filename(seg: str) -> str:
     return hashlib.md5(seg.encode("utf-8")).hexdigest()[:12]
+
+
+def _sync_time() -> float:
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+    return time.perf_counter()
 
 
 # =============================================================================
@@ -96,9 +103,15 @@ def build_run_info(
     node_data: Dict[str, dict],
     fl_metrics: List[dict],
     round_log: List[dict],
+    local_train_time_s: float = 0.0,
+    fl_train_time_s: float = 0.0,
+    total_train_time_s: float = 0.0,
 ) -> dict:
     return {
         "fl_rounds": len(round_log),
+        "local_train_time_s": round(float(local_train_time_s), 4),
+        "fl_train_time_s": round(float(fl_train_time_s), 4),
+        "total_train_time_s": round(float(total_train_time_s), 4),
         "local_metrics": [
             {
                 "method":     method,
@@ -325,9 +338,16 @@ def run_one_method(
         fl_metrics = cached["fl_metrics"]
         round_log = cached["round_log"]
         fl_rounds_used = cached.get("fl_rounds", len(round_log))
+        local_train_time_s = round(float(cached.get("local_train_time_s", 0.0)), 4)
+        fl_train_time_s = round(float(cached.get("fl_train_time_s", 0.0)), 4)
+        total_train_time_s = round(
+            float(cached.get("total_train_time_s", local_train_time_s + fl_train_time_s)), 4
+        )
     else:
         print(f"    [1/2] Train cục bộ h_g=0 ({_cfg.LOCAL_EPOCHS} epochs)...")
+        t_local_0 = _sync_time()
         node_data, adj = train_local_all(method, records, verbose=verbose)
+        local_train_time_s = round(_sync_time() - t_local_0, 4)
         if not node_data:
             print("    [LỖI] Không có node nào đủ dữ liệu.")
             return {}
@@ -338,6 +358,7 @@ def run_one_method(
             f"({_cfg.FL_ROUNDS} vòng, R_c={_cfg.FL_LOCAL_EPOCHS}, R_s={_cfg.FL_SERVER_ROUNDS}, "
             f"đồ thị {len(node_data)} nodes / {num_edges} cạnh)..."
         )
+        t_fl_0 = _sync_time()
         fl_metrics, round_log, server_gn = run_federated(
             method=method,
             node_data=node_data,
@@ -347,10 +368,20 @@ def run_one_method(
             server_rounds=_cfg.FL_SERVER_ROUNDS,
             verbose=verbose,
         )
+        fl_train_time_s = round(_sync_time() - t_fl_0, 4)
+        total_train_time_s = round(local_train_time_s + fl_train_time_s, 4)
         if not fl_metrics:
             return {}
 
-        info = build_run_info(method, node_data, fl_metrics, round_log)
+        info = build_run_info(
+            method,
+            node_data,
+            fl_metrics,
+            round_log,
+            local_train_time_s=local_train_time_s,
+            fl_train_time_s=fl_train_time_s,
+            total_train_time_s=total_train_time_s,
+        )
         local_metric_rows = info["local_metrics"]
         fl_rounds_used = info["fl_rounds"]
 
@@ -373,20 +404,27 @@ def run_one_method(
         f"RMSE={avg_rmse_fl:.3f}  MAPE={avg_mape_fl:.2f}%  "
         f"Δ MAE={improve:+.3f}"
     )
+    print(
+        f"    → Time : Local={local_train_time_s:.3f}s  "
+        f"FL={fl_train_time_s:.3f}s  Total={total_train_time_s:.3f}s"
+    )
 
     return {
-        "method":          method,
-        "session":         session_key,
-        "num_nodes":       len(fl_metrics),
-        "fl_rounds":       fl_rounds_used,
-        "avg_MAE_local":   avg_mae_local,
-        "avg_RMSE_local":  avg_rmse_local,
-        "avg_MAPE_local":  avg_mape_local,
-        "avg_MAE_fl":      avg_mae_fl,
-        "avg_RMSE_fl":     avg_rmse_fl,
-        "avg_MAPE_fl":     avg_mape_fl,
-        "improvement_MAE": improve,
-        "local_metrics":   local_metric_rows,
-        "fl_metrics":      fl_metrics,
-        "round_log":       round_log,
+        "method":             method,
+        "session":            session_key,
+        "num_nodes":          len(fl_metrics),
+        "fl_rounds":          fl_rounds_used,
+        "avg_MAE_local":      avg_mae_local,
+        "avg_RMSE_local":     avg_rmse_local,
+        "avg_MAPE_local":     avg_mape_local,
+        "avg_MAE_fl":         avg_mae_fl,
+        "avg_RMSE_fl":        avg_rmse_fl,
+        "avg_MAPE_fl":        avg_mape_fl,
+        "improvement_MAE":    improve,
+        "local_train_time_s": local_train_time_s,
+        "fl_train_time_s":    fl_train_time_s,
+        "total_train_time_s": total_train_time_s,
+        "local_metrics":      local_metric_rows,
+        "fl_metrics":         fl_metrics,
+        "round_log":          round_log,
     }

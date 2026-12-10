@@ -1,5 +1,6 @@
 import argparse
 from datetime import datetime
+import json
 import math
 import os
 import sys
@@ -40,6 +41,12 @@ from train_evaluate import (
 
 np.random.seed(RANDOM_SEED)
 torch.manual_seed(RANDOM_SEED)
+
+
+def _sync_time() -> float:
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+    return time.perf_counter()
 
 
 def classify_congestion(predicted_speed: float, free_flow_speed: float) -> Tuple[str, str]:
@@ -191,7 +198,7 @@ def predict_session(
     server_gn: ServerGraphNetwork,
     fl_result_map: dict,
     horizons: List[float],
-) -> List[dict]:
+) -> Tuple[List[dict], float]:
     label = SESSION_LABEL[session_key]
     freeflow_map = get_freeflow_speeds(records)
     road_map = get_road_names(records)
@@ -199,7 +206,7 @@ def predict_session(
     node_names, runs, _, _ = get_aligned_day_runs(records)
     valid_runs = [r for r in runs if len(r) >= SEQ_LEN]
     if not valid_runs:
-        return []
+        return [], 0.0
     last_run = valid_runs[-1]  # (T_last, N)
     window_raw = last_run[-SEQ_LEN:, :]  # (SEQ_LEN, N)
 
@@ -212,7 +219,9 @@ def predict_session(
         rng = (mx - mn) if mx != mn else 1.0
         windows_norm[:, j] = (col - mn) / rng
 
+    t_pred_0 = _sync_time()
     preds_all = forecast_multi_graph(segs, node_data, server_gn, windows_norm, horizons)
+    predict_time_s = round(_sync_time() - t_pred_0, 6)
 
     rows: List[dict] = []
     for seg in segs:
@@ -244,7 +253,7 @@ def predict_session(
                 "MAPE_fl_pct":         fl_row.get("MAPE_fl", 0),
                 "so_timesteps":        int(len(last_run)),
             })
-    return rows
+    return rows, predict_time_s
 
 
 def run_prediction_session(
@@ -254,7 +263,8 @@ def run_prediction_session(
     verbose: bool = True,
     force_retrain: bool = False,
     horizons: Optional[List[float]] = None,
-) -> List[dict]:
+) -> Tuple[List[dict], dict]:
+    t_sess_0 = _sync_time()
     horizons = horizons or [5]
     label = SESSION_LABEL[session_key]
     m_name = METHOD_NAMES.get(method, method.upper())
@@ -275,7 +285,7 @@ def run_prediction_session(
     )
     if not node_data or server_gn is None:
         print("  [LỖI] Không có node nào đủ dữ liệu để train!")
-        return []
+        return [], {}
 
     fl_maes = [m["MAE_fl"] for m in fl_map.values()]
     print(
@@ -284,7 +294,24 @@ def run_prediction_session(
     )
 
     print("\n  [3/3] Dự báo đệ quy trên đồ thị...")
-    return predict_session(session_key, records, node_data, server_gn, fl_map, horizons)
+    rows, predict_time_s = predict_session(session_key, records, node_data, server_gn, fl_map, horizons)
+    session_total_time_s = round(_sync_time() - t_sess_0, 4)
+    print(
+        f"        Thời gian dự báo (forecast_multi_graph): "
+        f"{predict_time_s * 1000:.2f} ms ({predict_time_s:.6f}s)  |  Tổng phiên: {session_total_time_s:.3f}s"
+    )
+    timing_info = {
+        "session":              session_key,
+        "method":               method,
+        "horizons":             list(horizons),
+        "num_nodes":            len(node_data),
+        "from_cache":           bool(from_cache),
+        "device":               "cuda" if torch.cuda.is_available() else "cpu",
+        "predict_time_s":       predict_time_s,
+        "predict_time_ms":      round(predict_time_s * 1000.0, 3),
+        "session_total_time_s": session_total_time_s,
+    }
+    return rows, timing_info
 
 
 def print_predictions(predictions: List[dict], session_key: str, horizon: float, method: str) -> None:
@@ -397,15 +424,15 @@ def main():
         return
 
     sessions = args.session or ["sang", "trua", "chieu"]
-    t0 = time.time()
-    all_predictions, saved_paths = [], []
+    t0 = _sync_time()
+    all_predictions, saved_paths, timing_records = [], [], []
 
     for session_key in sessions:
         files = session_files.get(session_key, [])
         if not files:
             print(f"\n  [BỎ QUA] {SESSION_LABEL[session_key]}: không có file JSON")
             continue
-        preds = run_prediction_session(
+        preds, timing_info = run_prediction_session(
             session_key,
             files,
             method=args.method,
@@ -413,6 +440,8 @@ def main():
             force_retrain=args.force_retrain,
             horizons=horizons,
         )
+        if timing_info:
+            timing_records.append(timing_info)
         if preds:
             for h in horizons:
                 print_predictions(
@@ -424,13 +453,30 @@ def main():
             saved_paths.append(save_predictions(preds, session_key))
             all_predictions.extend(preds)
 
+    out_p = os.path.join(OUTPUT_DIR, "predictions")
+    os.makedirs(out_p, exist_ok=True)
     if len(sessions) > 1 and all_predictions:
-        out_p = os.path.join(OUTPUT_DIR, "predictions")
         summary_path = os.path.join(out_p, "prediction_all_sessions.csv")
         write_csv([_csv_row(p) for p in all_predictions], summary_path)
         saved_paths.append(summary_path)
 
-    print(f"\n  Tổng thời gian: {time.time() - t0:.1f}s")
+    if timing_records:
+        timing_path = os.path.join(out_p, f"predict_timing_{args.method}.json")
+        timing_payload = {
+            "algo":                 _cfg.FL_ALGO,
+            "method":               args.method,
+            "horizons":             list(horizons),
+            "device":               "cuda" if torch.cuda.is_available() else "cpu",
+            "avg_predict_time_s":   round(float(np.mean([r["predict_time_s"] for r in timing_records])), 6),
+            "total_predict_time_s": round(float(np.sum([r["predict_time_s"] for r in timing_records])), 6),
+            "total_wall_time_s":    round(_sync_time() - t0, 4),
+            "sessions":             timing_records,
+        }
+        with open(timing_path, "w", encoding="utf-8") as f:
+            json.dump(timing_payload, f, ensure_ascii=False, indent=2)
+        saved_paths.append(timing_path)
+
+    print(f"\n  Tổng thời gian: {_sync_time() - t0:.3f}s")
     print("  Kết quả đã lưu:")
     for p in saved_paths:
         print(f"    → {p}")

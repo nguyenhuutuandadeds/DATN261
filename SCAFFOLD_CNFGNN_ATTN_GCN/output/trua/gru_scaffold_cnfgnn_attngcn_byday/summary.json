@@ -1,0 +1,17 @@
+{
+  "method": "gru",
+  "session": "trua",
+  "dropout": 0.1,
+  "num_nodes": 13,
+  "fl_rounds": 25,
+  "avg_MAE_local": 2.224,
+  "avg_RMSE_local": 2.823,
+  "avg_MAPE_local": 13.897,
+  "avg_MAE_fl": 1.182,
+  "avg_RMSE_fl": 1.533,
+  "avg_MAPE_fl": 7.318,
+  "improvement_MAE": 1.042,
+  "local_train_time_s": 1.4184,
+  "fl_train_time_s": 11.3403,
+  "total_train_time_s": 12.7587
+}

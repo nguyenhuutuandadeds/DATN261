@@ -83,19 +83,21 @@ def build_comparison_table(all_results: List[dict]) -> List[dict]:
             continue
         label_s = SESSION_LABEL.get(res["session"], res["session"])
         label_m = METHOD_NAMES.get(res["method"], res["method"])
-        for phase, mae_key, rmse_key, mape_key in [
-            ("Trước FL (Local)", "avg_MAE_local", "avg_RMSE_local", "avg_MAPE_local"),
-            ("Sau FL (SCAFFOLD+CNFGNN)", "avg_MAE_fl", "avg_RMSE_fl", "avg_MAPE_fl"),
+        for phase, mae_key, rmse_key, mape_key, time_key in [
+            ("Trước FL (Local)", "avg_MAE_local", "avg_RMSE_local", "avg_MAPE_local", "local_train_time_s"),
+            ("Sau FL (SCAFFOLD+CNFGNN)", "avg_MAE_fl", "avg_RMSE_fl", "avg_MAPE_fl", "fl_train_time_s"),
         ]:
             rows.append({
-                "khung_gio":   label_s,
-                "phuong_phap": label_m,
-                "giai_doan":   phase,
-                "MAE_kmh":     res[mae_key],
-                "RMSE_kmh":    res[rmse_key],
-                "MAPE_pct":    res[mape_key],
-                "so_node":     res["num_nodes"],
-                "fl_rounds":   res["fl_rounds"],
+                "khung_gio":          label_s,
+                "phuong_phap":        label_m,
+                "giai_doan":          phase,
+                "MAE_kmh":            res[mae_key],
+                "RMSE_kmh":           res[rmse_key],
+                "MAPE_pct":           res[mape_key],
+                "train_time_s":       res.get(time_key, 0.0),
+                "total_train_time_s": res.get("total_train_time_s", 0.0),
+                "so_node":            res["num_nodes"],
+                "fl_rounds":          res["fl_rounds"],
             })
     return rows
 
@@ -127,9 +129,9 @@ def print_comparison_table(all_results: List[dict]) -> None:
         print(f"\n  ▶ {SESSION_LABEL[session_key]}")
         print(
             f"  {'Phương pháp':<12} {'Giai đoạn':<26} "
-            f"{'MAE':>8} {'RMSE':>8} {'MAPE%':>7}  Bar (MAE)"
+            f"{'MAE':>8} {'RMSE':>8} {'MAPE%':>7} {'Time(s)':>8}  Bar (MAE)"
         )
-        print(f"  {'─'*76}")
+        print(f"  {'─'*85}")
 
         best_s = _find_best_method(session_res)
         for method in METHODS:
@@ -141,7 +143,8 @@ def print_comparison_table(all_results: List[dict]) -> None:
                 f"  {label_m:<12} {'Trước FL (Local)':<26} "
                 f"{r['avg_MAE_local']:>7.3f} "
                 f"{r['avg_RMSE_local']:>7.3f} "
-                f"{r['avg_MAPE_local']:>6.2f}%  "
+                f"{r['avg_MAPE_local']:>6.2f}% "
+                f"{r.get('local_train_time_s', 0.0):>7.2f}s  "
                 f"{_bar(r['avg_MAE_local'])}"
             )
             star = " ★" if method == best_s else ""
@@ -149,7 +152,8 @@ def print_comparison_table(all_results: List[dict]) -> None:
                 f"  {'':<12} {'Sau FL (SCAFFOLD+CNFGNN)':<26} "
                 f"{r['avg_MAE_fl']:>7.3f} "
                 f"{r['avg_RMSE_fl']:>7.3f} "
-                f"{r['avg_MAPE_fl']:>6.2f}%  "
+                f"{r['avg_MAPE_fl']:>6.2f}% "
+                f"{r.get('fl_train_time_s', 0.0):>7.2f}s  "
                 f"{_bar(r['avg_MAE_fl'])}"
                 f"  Δ={r['improvement_MAE']:+.3f}{star}"
             )

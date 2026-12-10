@@ -1,0 +1,53 @@
+horizon_min,khung_gio,tuyen_duong,doan_duong,toc_do_hien_tai_kmh,toc_do_du_bao_kmh,toc_do_binh_thuong_kmh,tile_toc_do_vs_freeflow,tinh_trang_hien_tai,du_bao_tinh_trang,MAE_fl_kmh,RMSE_fl_kmh,MAPE_fl_pct
+5,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",21.0,19.4,34.3,0.565,CHẬM,KẸT,1.506,1.869,10.191
+15,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",21.0,20.9,34.3,0.609,CHẬM,CHẬM,1.506,1.869,10.191
+30,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",21.0,21.9,34.3,0.638,CHẬM,CHẬM,1.506,1.869,10.191
+60,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",21.0,23.4,34.3,0.682,CHẬM,CHẬM,1.506,1.869,10.191
+5,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",17.0,17.1,30.5,0.56,KẸT,KẸT,0.714,1.153,3.822
+15,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",17.0,17.5,30.5,0.573,KẸT,KẸT,0.714,1.153,3.822
+30,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",17.0,18.2,30.5,0.596,KẸT,KẸT,0.714,1.153,3.822
+60,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Cách Mạng Tháng Tám, Bảy Hiền, Lý Thường Kiệt",17.0,19.7,30.5,0.646,KẸT,CHẬM,0.714,1.153,3.822
+5,Buổi trưa (12:00–13:00),Cộng Hòa,Cộng Hòa chân cầu vượt Hoàng Hoa Thám,25.0,26.3,37.5,0.702,CHẬM,CHẬM,1.743,2.208,7.637
+15,Buổi trưa (12:00–13:00),Cộng Hòa,Cộng Hòa chân cầu vượt Hoàng Hoa Thám,25.0,27.0,37.5,0.721,CHẬM,CHẬM,1.743,2.208,7.637
+30,Buổi trưa (12:00–13:00),Cộng Hòa,Cộng Hòa chân cầu vượt Hoàng Hoa Thám,25.0,28.3,37.5,0.755,CHẬM,CHẬM,1.743,2.208,7.637
+60,Buổi trưa (12:00–13:00),Cộng Hòa,Cộng Hòa chân cầu vượt Hoàng Hoa Thám,25.0,30.0,37.5,0.801,CHẬM,THÔNG THOÁNG,1.743,2.208,7.637
+5,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",25.0,24.4,36.7,0.664,CHẬM,CHẬM,1.223,1.577,6.576
+15,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",25.0,25.5,36.7,0.694,CHẬM,CHẬM,1.223,1.577,6.576
+30,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",25.0,26.5,36.7,0.722,CHẬM,CHẬM,1.223,1.577,6.576
+60,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",25.0,28.1,36.7,0.765,CHẬM,CHẬM,1.223,1.577,6.576
+5,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",21.0,21.7,34.6,0.628,CHẬM,CHẬM,0.657,0.823,2.858
+15,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",21.0,21.8,34.6,0.631,CHẬM,CHẬM,0.657,0.823,2.858
+30,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",21.0,22.3,34.6,0.645,CHẬM,CHẬM,0.657,0.823,2.858
+60,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",21.0,23.8,34.6,0.689,CHẬM,CHẬM,0.657,0.823,2.858
+5,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",17.0,18.8,33.1,0.569,KẸT,KẸT,2.011,2.863,12.09
+15,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",17.0,19.5,33.1,0.59,KẸT,KẸT,2.011,2.863,12.09
+30,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",17.0,21.0,33.1,0.635,KẸT,CHẬM,2.011,2.863,12.09
+60,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Lăng Cha Cả, Hoàng Văn Thụ, Bảy Hiền",17.0,23.0,33.1,0.696,KẸT,CHẬM,2.011,2.863,12.09
+5,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Lữ Gia vào ngã tư THT, LTK",17.0,17.0,29.4,0.579,KẸT,KẸT,0.619,0.833,3.513
+15,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Lữ Gia vào ngã tư THT, LTK",17.0,17.4,29.4,0.593,KẸT,KẸT,0.619,0.833,3.513
+30,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Lữ Gia vào ngã tư THT, LTK",17.0,18.1,29.4,0.617,KẸT,CHẬM,0.619,0.833,3.513
+60,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Lữ Gia vào ngã tư THT, LTK",17.0,20.0,29.4,0.681,KẸT,CHẬM,0.619,0.833,3.513
+5,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,Trong Vòng xoay Lăng Cha Cả,6.0,5.4,5.9,0.91,THÔNG THOÁNG,THÔNG THOÁNG,0.835,1.057,20.341
+15,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,Trong Vòng xoay Lăng Cha Cả,6.0,5.1,5.9,0.86,THÔNG THOÁNG,THÔNG THOÁNG,0.835,1.057,20.341
+30,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,Trong Vòng xoay Lăng Cha Cả,6.0,4.7,5.9,0.792,THÔNG THOÁNG,CHẬM,0.835,1.057,20.341
+60,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,Trong Vòng xoay Lăng Cha Cả,6.0,4.5,5.9,0.759,THÔNG THOÁNG,CHẬM,0.835,1.057,20.341
+5,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",23.0,23.8,33.5,0.709,CHẬM,CHẬM,0.675,0.929,2.755
+15,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",23.0,24.1,33.5,0.718,CHẬM,CHẬM,0.675,0.929,2.755
+30,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",23.0,24.6,33.5,0.733,CHẬM,CHẬM,0.675,0.929,2.755
+60,Buổi trưa (12:00–13:00),Ngã tư Bảy Hiền,"Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",23.0,25.4,33.5,0.757,CHẬM,CHẬM,0.675,0.929,2.755
+5,Buổi trưa (12:00–13:00),Cộng Hòa,"Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",27.0,28.0,38.9,0.72,CHẬM,CHẬM,1.472,1.797,5.721
+15,Buổi trưa (12:00–13:00),Cộng Hòa,"Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",27.0,28.4,38.9,0.73,CHẬM,CHẬM,1.472,1.797,5.721
+30,Buổi trưa (12:00–13:00),Cộng Hòa,"Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",27.0,29.5,38.9,0.758,CHẬM,CHẬM,1.472,1.797,5.721
+60,Buổi trưa (12:00–13:00),Cộng Hòa,"Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",27.0,31.2,38.9,0.802,CHẬM,THÔNG THOÁNG,1.472,1.797,5.721
+5,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",26.0,24.2,33.2,0.729,CHẬM,CHẬM,1.552,1.97,8.054
+15,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",26.0,24.4,33.2,0.735,CHẬM,CHẬM,1.552,1.97,8.054
+30,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",26.0,24.3,33.2,0.732,CHẬM,CHẬM,1.552,1.97,8.054
+60,Buổi trưa (12:00–13:00),Vòng xoay Lăng Cha Cả,"Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",26.0,24.2,33.2,0.729,CHẬM,CHẬM,1.552,1.97,8.054
+5,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ CMT8 đến LTK",18.0,18.5,30.0,0.616,KẸT,CHẬM,1.208,1.548,6.905
+15,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ CMT8 đến LTK",18.0,19.0,30.0,0.632,KẸT,CHẬM,1.208,1.548,6.905
+30,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ CMT8 đến LTK",18.0,20.0,30.0,0.666,KẸT,CHẬM,1.208,1.548,6.905
+60,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ CMT8 đến LTK",18.0,22.0,30.0,0.732,KẸT,CHẬM,1.208,1.548,6.905
+5,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ LTK đến CMT8",20.0,21.0,30.8,0.681,CHẬM,CHẬM,1.261,1.556,6.621
+15,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ LTK đến CMT8",20.0,21.4,30.8,0.694,CHẬM,CHẬM,1.261,1.556,6.621
+30,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ LTK đến CMT8",20.0,22.5,30.8,0.73,CHẬM,CHẬM,1.261,1.556,6.621
+60,Buổi trưa (12:00–13:00),Tô Hiến Thành,"Tô Hiến Thành, chiều từ LTK đến CMT8",20.0,24.1,30.8,0.782,CHẬM,CHẬM,1.261,1.556,6.621

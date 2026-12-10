@@ -6,8 +6,11 @@
   "avg_MAE_local": 3.325,
   "avg_RMSE_local": 4.147,
   "avg_MAPE_local": 28.125,
-  "avg_MAE_fl": 1.188,
+  "avg_MAE_fl": 1.189,
   "avg_RMSE_fl": 1.553,
-  "avg_MAPE_fl": 10.903,
-  "improvement_MAE": 2.137
+  "avg_MAPE_fl": 10.918,
+  "improvement_MAE": 2.136,
+  "local_train_time_s": 1.5076,
+  "fl_train_time_s": 12.5572,
+  "total_train_time_s": 14.0648
 }

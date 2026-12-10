@@ -1,0 +1,17 @@
+{
+  "method": "lstm",
+  "session": "chieu",
+  "dropout": 0.1,
+  "num_nodes": 13,
+  "fl_rounds": 25,
+  "avg_MAE_local": 3.325,
+  "avg_RMSE_local": 4.147,
+  "avg_MAPE_local": 28.125,
+  "avg_MAE_fl": 1.249,
+  "avg_RMSE_fl": 1.657,
+  "avg_MAPE_fl": 10.524,
+  "improvement_MAE": 2.076,
+  "local_train_time_s": 1.5163,
+  "fl_train_time_s": 12.0309,
+  "total_train_time_s": 13.5472
+}

@@ -1,5 +1,8 @@
 {
   "fl_rounds": 25,
+  "local_train_time_s": 1.4127,
+  "fl_train_time_s": 11.9293,
+  "total_train_time_s": 13.342,
   "local_metrics": [
     {
       "method": "gru",
@@ -139,10 +142,10 @@
       "segment": "Bảy Hiền, Hoàng Văn Thụ, Lăng Cha Cả",
       "MAE_local": 2.959,
       "RMSE_local": 4.166,
-      "MAE_fl": 1.881,
-      "RMSE_fl": 2.388,
-      "MAPE_fl": 16.201,
-      "delta_MAE": 1.078
+      "MAE_fl": 1.882,
+      "RMSE_fl": 2.389,
+      "MAPE_fl": 16.209,
+      "delta_MAE": 1.077
     },
     {
       "method": "gru",
@@ -161,10 +164,10 @@
       "segment": "Cộng Hòa chân cầu vượt Hoàng Hoa Thám",
       "MAE_local": 2.762,
       "RMSE_local": 3.48,
-      "MAE_fl": 1.48,
-      "RMSE_fl": 2.098,
-      "MAPE_fl": 8.568,
-      "delta_MAE": 1.282
+      "MAE_fl": 1.481,
+      "RMSE_fl": 2.099,
+      "MAPE_fl": 8.574,
+      "delta_MAE": 1.281
     },
     {
       "method": "gru",
@@ -172,10 +175,10 @@
       "segment": "Cộng Hòa, Lăng Cha Cả, HVT cạnh công viên",
       "MAE_local": 2.172,
       "RMSE_local": 3.102,
-      "MAE_fl": 1.163,
-      "RMSE_fl": 1.546,
-      "MAPE_fl": 6.036,
-      "delta_MAE": 1.009
+      "MAE_fl": 1.164,
+      "RMSE_fl": 1.547,
+      "MAPE_fl": 6.041,
+      "delta_MAE": 1.008
     },
     {
       "method": "gru",
@@ -183,10 +186,10 @@
       "segment": "Lý Thường Kiệt, Xuân Diệu, Xuân Hồng, Trường Chinh",
       "MAE_local": 1.81,
       "RMSE_local": 2.227,
-      "MAE_fl": 0.583,
+      "MAE_fl": 0.584,
       "RMSE_fl": 0.737,
-      "MAPE_fl": 2.914,
-      "delta_MAE": 1.227
+      "MAPE_fl": 2.915,
+      "delta_MAE": 1.226
     },
     {
       "method": "gru",
@@ -196,7 +199,7 @@
       "RMSE_local": 5.432,
       "MAE_fl": 1.441,
       "RMSE_fl": 1.805,
-      "MAPE_fl": 16.233,
+      "MAPE_fl": 16.203,
       "delta_MAE": 2.884
     },
     {
@@ -205,10 +208,10 @@
       "segment": "Lữ Gia vào ngã tư THT, LTK",
       "MAE_local": 4.761,
       "RMSE_local": 4.865,
-      "MAE_fl": 0.57,
-      "RMSE_fl": 0.759,
-      "MAPE_fl": 4.002,
-      "delta_MAE": 4.191
+      "MAE_fl": 0.569,
+      "RMSE_fl": 0.758,
+      "MAPE_fl": 3.993,
+      "delta_MAE": 4.192
     },
     {
       "method": "gru",
@@ -227,10 +230,10 @@
       "segment": "Trường Chinh, Bảy Hiền, Cách Mạng Tháng Tám",
       "MAE_local": 1.128,
       "RMSE_local": 1.887,
-      "MAE_fl": 0.773,
+      "MAE_fl": 0.774,
       "RMSE_fl": 1.112,
-      "MAPE_fl": 3.563,
-      "delta_MAE": 0.355
+      "MAPE_fl": 3.565,
+      "delta_MAE": 0.354
     },
     {
       "method": "gru",
@@ -238,10 +241,10 @@
       "segment": "Trần Quốc Hoàn, Cộng Hòa chân cầu Hoàng Hoa Thám",
       "MAE_local": 4.152,
       "RMSE_local": 5.119,
-      "MAE_fl": 1.498,
-      "RMSE_fl": 1.873,
-      "MAPE_fl": 8.705,
-      "delta_MAE": 2.654
+      "MAE_fl": 1.499,
+      "RMSE_fl": 1.874,
+      "MAPE_fl": 8.713,
+      "delta_MAE": 2.653
     },
     {
       "method": "gru",
@@ -249,10 +252,10 @@
       "segment": "Trần Quốc Hoàn, Vòng xoay Lăng Cha Cả",
       "MAE_local": 3.038,
       "RMSE_local": 3.985,
-      "MAE_fl": 1.443,
-      "RMSE_fl": 1.849,
-      "MAPE_fl": 11.209,
-      "delta_MAE": 1.595
+      "MAE_fl": 1.444,
+      "RMSE_fl": 1.85,
+      "MAPE_fl": 11.212,
+      "delta_MAE": 1.594
     },
     {
       "method": "gru",
@@ -262,7 +265,7 @@
       "RMSE_local": 3.62,
       "MAE_fl": 1.006,
       "RMSE_fl": 1.266,
-      "MAPE_fl": 7.723,
+      "MAPE_fl": 7.716,
       "delta_MAE": 1.987
     },
     {
@@ -273,7 +276,7 @@
       "RMSE_local": 3.503,
       "MAE_fl": 0.955,
       "RMSE_fl": 1.183,
-      "MAPE_fl": 6.326,
+      "MAPE_fl": 6.325,
       "delta_MAE": 1.956
     }
   ],
@@ -339,169 +342,169 @@
       "server_loss": 0.016133,
       "avg_MAE": 1.811,
       "avg_RMSE": 2.199,
-      "avg_MAPE": 16.039
+      "avg_MAPE": 16.04
     },
     {
       "round": 8,
-      "train_loss": 0.022388,
+      "train_loss": 0.022387,
       "val_loss": 0.011132,
-      "server_loss": 0.01421,
+      "server_loss": 0.014211,
       "avg_MAE": 1.119,
       "avg_RMSE": 1.507,
-      "avg_MAPE": 9.579
+      "avg_MAPE": 9.578
     },
     {
       "round": 9,
-      "train_loss": 0.019472,
-      "val_loss": 0.013028,
-      "server_loss": 0.015367,
-      "avg_MAE": 1.47,
-      "avg_RMSE": 1.839,
-      "avg_MAPE": 12.552
+      "train_loss": 0.019469,
+      "val_loss": 0.013034,
+      "server_loss": 0.01537,
+      "avg_MAE": 1.471,
+      "avg_RMSE": 1.84,
+      "avg_MAPE": 12.558
     },
     {
       "round": 10,
-      "train_loss": 0.021216,
-      "val_loss": 0.013268,
-      "server_loss": 0.014908,
+      "train_loss": 0.021207,
+      "val_loss": 0.013266,
+      "server_loss": 0.014907,
       "avg_MAE": 1.312,
       "avg_RMSE": 1.725,
-      "avg_MAPE": 10.293
+      "avg_MAPE": 10.29
     },
     {
       "round": 11,
-      "train_loss": 0.017155,
-      "val_loss": 0.012416,
-      "server_loss": 0.013922,
+      "train_loss": 0.017149,
+      "val_loss": 0.012415,
+      "server_loss": 0.01392,
       "avg_MAE": 1.266,
       "avg_RMSE": 1.659,
-      "avg_MAPE": 10.833
+      "avg_MAPE": 10.832
     },
     {
       "round": 12,
-      "train_loss": 0.017467,
-      "val_loss": 0.011893,
-      "server_loss": 0.014465,
-      "avg_MAE": 1.305,
+      "train_loss": 0.017562,
+      "val_loss": 0.011882,
+      "server_loss": 0.014456,
+      "avg_MAE": 1.304,
       "avg_RMSE": 1.671,
-      "avg_MAPE": 11.14
+      "avg_MAPE": 11.131
     },
     {
       "round": 13,
-      "train_loss": 0.018319,
-      "val_loss": 0.011356,
-      "server_loss": 0.013601,
-      "avg_MAE": 1.157,
-      "avg_RMSE": 1.544,
-      "avg_MAPE": 9.433
+      "train_loss": 0.018317,
+      "val_loss": 0.011326,
+      "server_loss": 0.013578,
+      "avg_MAE": 1.153,
+      "avg_RMSE": 1.54,
+      "avg_MAPE": 9.409
     },
     {
       "round": 14,
-      "train_loss": 0.014866,
-      "val_loss": 0.011651,
-      "server_loss": 0.015029,
-      "avg_MAE": 1.135,
-      "avg_RMSE": 1.54,
-      "avg_MAPE": 9.256
+      "train_loss": 0.014952,
+      "val_loss": 0.011678,
+      "server_loss": 0.015058,
+      "avg_MAE": 1.136,
+      "avg_RMSE": 1.542,
+      "avg_MAPE": 9.261
     },
     {
       "round": 15,
-      "train_loss": 0.014238,
-      "val_loss": 0.011983,
-      "server_loss": 0.013574,
-      "avg_MAE": 1.313,
-      "avg_RMSE": 1.681,
-      "avg_MAPE": 11.264
+      "train_loss": 0.014225,
+      "val_loss": 0.012028,
+      "server_loss": 0.013581,
+      "avg_MAE": 1.318,
+      "avg_RMSE": 1.686,
+      "avg_MAPE": 11.305
     },
     {
       "round": 16,
-      "train_loss": 0.014703,
-      "val_loss": 0.011289,
-      "server_loss": 0.014116,
-      "avg_MAE": 1.245,
-      "avg_RMSE": 1.605,
-      "avg_MAPE": 10.641
+      "train_loss": 0.014698,
+      "val_loss": 0.011307,
+      "server_loss": 0.014125,
+      "avg_MAE": 1.247,
+      "avg_RMSE": 1.607,
+      "avg_MAPE": 10.655
     },
     {
       "round": 17,
-      "train_loss": 0.014614,
-      "val_loss": 0.010623,
-      "server_loss": 0.013374,
-      "avg_MAE": 1.087,
-      "avg_RMSE": 1.463,
-      "avg_MAPE": 9.094
+      "train_loss": 0.014626,
+      "val_loss": 0.010628,
+      "server_loss": 0.013376,
+      "avg_MAE": 1.088,
+      "avg_RMSE": 1.464,
+      "avg_MAPE": 9.098
     },
     {
       "round": 18,
-      "train_loss": 0.014154,
+      "train_loss": 0.014151,
       "val_loss": 0.011237,
-      "server_loss": 0.014218,
-      "avg_MAE": 1.113,
-      "avg_RMSE": 1.507,
-      "avg_MAPE": 9.176
+      "server_loss": 0.014212,
+      "avg_MAE": 1.114,
+      "avg_RMSE": 1.508,
+      "avg_MAPE": 9.178
     },
     {
       "round": 19,
-      "train_loss": 0.013257,
-      "val_loss": 0.010975,
-      "server_loss": 0.013317,
-      "avg_MAE": 1.168,
+      "train_loss": 0.01326,
+      "val_loss": 0.01098,
+      "server_loss": 0.013318,
+      "avg_MAE": 1.167,
       "avg_RMSE": 1.533,
-      "avg_MAPE": 10.002
+      "avg_MAPE": 9.998
     },
     {
       "round": 20,
-      "train_loss": 0.013899,
-      "val_loss": 0.011028,
-      "server_loss": 0.013925,
+      "train_loss": 0.013902,
+      "val_loss": 0.011034,
+      "server_loss": 0.013921,
       "avg_MAE": 1.223,
       "avg_RMSE": 1.58,
-      "avg_MAPE": 10.449
+      "avg_MAPE": 10.446
     },
     {
       "round": 21,
-      "train_loss": 0.013544,
-      "val_loss": 0.010501,
-      "server_loss": 0.013288,
+      "train_loss": 0.013542,
+      "val_loss": 0.010507,
+      "server_loss": 0.013289,
       "avg_MAE": 1.091,
-      "avg_RMSE": 1.459,
-      "avg_MAPE": 9.242
+      "avg_RMSE": 1.46,
+      "avg_MAPE": 9.24
     },
     {
       "round": 22,
-      "train_loss": 0.013507,
-      "val_loss": 0.010992,
+      "train_loss": 0.013515,
+      "val_loss": 0.010997,
       "server_loss": 0.013742,
       "avg_MAE": 1.097,
       "avg_RMSE": 1.485,
-      "avg_MAPE": 9.177
+      "avg_MAPE": 9.174
     },
     {
       "round": 23,
-      "train_loss": 0.013141,
-      "val_loss": 0.010792,
-      "server_loss": 0.013284,
+      "train_loss": 0.013143,
+      "val_loss": 0.010798,
+      "server_loss": 0.013286,
       "avg_MAE": 1.145,
       "avg_RMSE": 1.509,
-      "avg_MAPE": 9.821
+      "avg_MAPE": 9.813
     },
     {
       "round": 24,
-      "train_loss": 0.01356,
-      "val_loss": 0.01063,
-      "server_loss": 0.013538,
-      "avg_MAE": 1.162,
-      "avg_RMSE": 1.518,
-      "avg_MAPE": 9.953
+      "train_loss": 0.013559,
+      "val_loss": 0.010641,
+      "server_loss": 0.013539,
+      "avg_MAE": 1.163,
+      "avg_RMSE": 1.519,
+      "avg_MAPE": 9.957
     },
     {
       "round": 25,
-      "train_loss": 0.01352,
-      "val_loss": 0.01044,
-      "server_loss": 0.013262,
+      "train_loss": 0.013523,
+      "val_loss": 0.010443,
+      "server_loss": 0.013264,
       "avg_MAE": 1.099,
       "avg_RMSE": 1.462,
-      "avg_MAPE": 9.373
+      "avg_MAPE": 9.372
     }
   ]
 }
