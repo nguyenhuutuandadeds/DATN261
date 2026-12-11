@@ -1,9 +1,9 @@
 {
   "fl_rounds": 25,
   "dropout": 0.1,
-  "local_train_time_s": 1.5693,
-  "fl_train_time_s": 11.7884,
-  "total_train_time_s": 13.3577,
+  "local_train_time_s": 1.7338,
+  "fl_train_time_s": 11.9061,
+  "total_train_time_s": 13.6399,
   "local_metrics": [
     {
       "method": "lstm",

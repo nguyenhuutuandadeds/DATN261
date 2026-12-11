@@ -11,7 +11,7 @@
   "avg_RMSE_fl": 1.533,
   "avg_MAPE_fl": 7.318,
   "improvement_MAE": 1.042,
-  "local_train_time_s": 1.4184,
-  "fl_train_time_s": 11.3403,
-  "total_train_time_s": 12.7587
+  "local_train_time_s": 1.5152,
+  "fl_train_time_s": 11.5783,
+  "total_train_time_s": 13.0935
 }
