@@ -1,0 +1,16 @@
+{
+  "method": "gru",
+  "session": "sang",
+  "num_nodes": 13,
+  "fl_rounds": 25,
+  "avg_MAE_local": 1.792,
+  "avg_RMSE_local": 2.27,
+  "avg_MAPE_local": 9.774,
+  "avg_MAE_fl": 1.394,
+  "avg_RMSE_fl": 1.769,
+  "avg_MAPE_fl": 7.503,
+  "improvement_MAE": 0.398,
+  "local_train_time_s": 2.6037,
+  "fl_train_time_s": 9.9414,
+  "total_train_time_s": 12.5451
+}
