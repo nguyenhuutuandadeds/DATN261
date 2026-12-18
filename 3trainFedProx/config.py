@@ -2,9 +2,9 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DATA_DIR = os.path.join(BASE_DIR, "data")
-OUTPUT_DIR = os.path.join(BASE_DIR, "output")
-MODEL_DIR = os.path.join(BASE_DIR, "saved_models")
+DATA_DIR = os.environ.get("DATN_DATA_DIR", os.path.join(BASE_DIR, "data"))
+OUTPUT_DIR = os.environ.get("DATN_OUTPUT_DIR", os.path.join(BASE_DIR, "output"))
+MODEL_DIR = os.environ.get("DATN_MODEL_DIR", os.path.join(BASE_DIR, "saved_models"))
 
 SESSION_MAP = {"S": "sang", "T": "trua", "C": "chieu"}
 
@@ -33,7 +33,7 @@ FL_MU = 0.01              # hệ số proximal của FedProx
 
 METRICS = ["MAE", "RMSE", "MAPE"]
 
-RANDOM_SEED = 42
+RANDOM_SEED = int(os.environ.get("DATN_SEED", 42))
 
 
 def _algo_tag() -> str:

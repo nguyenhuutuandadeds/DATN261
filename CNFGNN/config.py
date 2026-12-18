@@ -4,9 +4,9 @@ from typing import Dict, List, Tuple
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
 
-DATA_DIR = os.path.join(PROJECT_ROOT, "data")
-OUTPUT_DIR = os.path.join(BASE_DIR, "output")
-MODEL_DIR = os.path.join(BASE_DIR, "saved_models")
+DATA_DIR = os.environ.get("DATN_DATA_DIR", os.path.join(PROJECT_ROOT, "data"))
+OUTPUT_DIR = os.environ.get("DATN_OUTPUT_DIR", os.path.join(BASE_DIR, "output"))
+MODEL_DIR = os.environ.get("DATN_MODEL_DIR", os.path.join(BASE_DIR, "saved_models"))
 
 SESSION_MAP: Dict[str, str] = {"S": "sang", "T": "trua", "C": "chieu"}
 SESSION_TO_SUFFIX: Dict[str, str] = {"sang": "S", "trua": "T", "chieu": "C"}
@@ -52,7 +52,7 @@ FL_SERVER_LR = 0.003
 
 FL_ALGO = "cnfgnn"
 METRICS = ["MAE", "RMSE", "MAPE"]
-RANDOM_SEED = 42
+RANDOM_SEED = int(os.environ.get("DATN_SEED", 42))
 
 
 def _algo_tag() -> str:
